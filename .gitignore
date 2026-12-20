@@ -1,0 +1,14 @@
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+node_modules
+dist
+.vite
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

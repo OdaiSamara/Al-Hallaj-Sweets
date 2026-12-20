@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #17130f;
+  --color-ink-soft: #28221c;
+  --color-gold: #c9a45c;
+  --color-gold-light: #e4c782;
+  --color-cream: #f7f1e7;
+  --color-cream-deep: #eee5d7;
+  --color-paper: #fffdf9;
+  --color-muted: #766d62;
+  --font-sans: "Tajawal", sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+html[lang="en"] body {
+  font-family: "Jost", sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  color: var(--color-ink);
+  background: var(--color-gold-light);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+dialog {
+  color: var(--color-ink);
+}
+
+dialog:not([open]) {
+  display: none;
+}
+
+dialog::backdrop {
+  background: rgb(12 10 8 / 78%);
+  backdrop-filter: blur(3px);
+}
+
+.hero-shade {
+  background:
+    linear-gradient(90deg, rgb(16 13 10 / 76%), rgb(16 13 10 / 42%) 48%, rgb(16 13 10 / 70%)),
+    linear-gradient(0deg, rgb(16 13 10 / 42%), transparent 58%);
+}
+
+.dialog-enter {
+  animation: dialog-enter 180ms ease-out;
+}
+
+@keyframes dialog-enter {
+  from { opacity: 0; transform: translateY(8px) scale(.99); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
